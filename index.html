@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#15251d">
+  <meta name="description" content="A cross-platform Minecraft Bedrock structure transfer tool.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>MC Structure Transfer</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="MC Structure Transfer home">
+      <span class="brand-mark">M</span>
+      <span>MC STRUCTURE <b>TRANSFER</b></span>
+    </a>
+    <button id="installBtn" class="quiet hidden" type="button">Install app</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">MINECRAFT BEDROCK EDITION · CROSS-PLATFORM</div>
+      <h1>Export &amp; Paste<br><span>or Import</span></h1>
+      <p class="intro">Move saved structures between Bedrock worlds using a browser-based workflow.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Choose your files</h2>
+      <p class="muted">Select a world backup to find saved structures, or select existing structure files to package.</p>
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <span class="upload-icon">＋</span>
+        <strong>Choose files</strong>
+        <span>or drag and drop them here</span>
+        <small>.mcworld · .mcworld.zip · .zip · .mcstructure</small>
+      </label>
+      <input id="fileInput" type="file" multiple accept=".mcworld,.zip,.mcstructure,application/zip">
+      <div class="file-list" id="fileList" aria-live="polite">
+        <p class="empty">No files selected yet.</p>
+      </div>
+      <div class="actions">
+        <button id="inspectBtn" class="primary" disabled>Read selected files</button>
+        <button id="clearBtn" class="secondary" disabled>Clear</button>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite">Choose a world backup or one or more .mcstructure files to begin.</div>
+    </section>
+
+    <section class="panel explain">
+      <h2>How it will work</h2>
+      <ol>
+        <li>Choose a <code>.mcworld</code>, <code>.mcworld.zip</code>, supported <code>.zip</code>, or structure files.</li>
+        <li>For world backups, the reader will scan the Bedrock LevelDB database and list saved structures.</li>
+        <li>Select one or multiple structures and generate a Behavior Pack with structure files and matching functions.</li>
+        <li>Import the pack into Minecraft, activate it in your world, then run <code>/function SavedStructureName</code>.</li>
+      </ol>
+      <p class="notice"><strong>Development preview:</strong> this starter website currently handles file selection and basic file identification. The Bedrock LevelDB decoder, structure extraction, and pack generator are not implemented yet. It will not pretend that a ZIP listing is a successful structure extraction.</p>
+    </section>
+  </main>
+
+  <footer>MC Structure Transfer · Files stay on your device in this preview.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
